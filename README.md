@@ -9,7 +9,7 @@ Reframe is a nudity filter built not to flag harmless skin. A CLIP ViT-L/14 teac
 | `reframe_nudity_filter.py` | The same code as plain Python, for reading and diffs. |
 | `requirements.txt` | Environment and package versions. |
 | `results/executed_runs/versionC_training_run.ipynb` | The Version C run in which both students were trained (training logs and times). It has the same numbers as the main notebook, without the UnsafeBench-only columns. |
-| `results/executed_runs/versionB_run.ipynb` | The first run: Version B (text positives only, Gaussian noise, T2 teacher). It is the source of the Version B student and of the hard-negative-aware vs plain distillation ablation with a text teacher. It ran an earlier version of the notebook. |
+| `results/executed_runs/versionB_run.ipynb` | The first run: Version B (text positives only, Gaussian noise, T2 teacher). It is the source of the Version B student and of the hard-negative-aware vs plain distillation ablation with a text teacher. It ran an earlier version of the notebook, and that code is saved in its own cells. **To reproduce these numbers, run `versionB_run.ipynb` itself.** Running the main notebook with `ALLOW_TRAINING_ON_UNSAFEBENCH = False` gives a newer Version B, which uses residual noise with re-centring and picks the teacher on validation, so its numbers differ. |
 | `results/drive_outputs/` | Result tables, figures and models, copied from `MyDrive/reframe_nudity/outputs/` (see Outputs below). |
 
 ## Before the first run (5 minutes)
@@ -52,9 +52,21 @@ Slow results (embeddings, splits, models, tables, figures) are saved to `MyDrive
 - **"Could not detect UnsafeBench columns"**: the cell prints the real column names. Set `UB_IMAGE_COL`, `UB_LABEL_COL` and `UB_CATEGORY_COL` in Settings to match.
 - **tf.data cache / lockfile error** after a crash: run `!rm -rf /content/work/tfcache_*` and rerun Section 11.
 - **Out of GPU memory**: lower `BATCH_CLIP` to 64 or `BATCH_STUDENT` to 32.
-- **Session time limit / disconnect**: embeddings and safety-checker scores are cached on Drive. Trained students are saved as `student_large_hn.keras` / `student_large_plain.keras`. With `REUSE_SAVED_STUDENTS = True`, a rerun loads them instead of retraining. Only the image downloads repeat.
+- **Session time limit / disconnect**: embeddings and safety-checker scores are cached on Drive. Trained students are saved as `student_large_hn_<B|C>_<teacher>_<noise>.keras` and `student_large_plain_<B|C>_<teacher>_<noise>.keras`. With `REUSE_SAVED_STUDENTS = True`, a rerun loads them instead of retraining. Only the image downloads repeat.
 - **No GPU available**: with Colab Pro, try another GPU type (L4, A100). On a CPU runtime the notebook still runs to the end, and with a Drive cache it skips the COCO photo download. It produces every baseline and teacher result, and skips the student, compression and Grad-CAM with a clear message.
 - **"XNNPACK … failed" in Section 12 (fp16 or int8)**: handled automatically. The model runs on TFLite's built-in CPU kernels, shown in the "CPU kernels" column of the compression table.
+
+## Credits: data, pretrained models and libraries
+The notebook downloads all of these from their original sources; none is redistributed in this repository. Each one's own license or terms apply.
+
+| What | Used for | Source |
+|---|---|---|
+| COCO 2017 (train2017 images + captions) [Lin et al., ECCV 2014] | Everyday and Skin-Safe photos, caption text | https://cocodataset.org |
+| UnsafeBench [Qu et al., ACM CCS 2025] | Nudity and safe test images; training images in Version C | https://huggingface.co/datasets/yiting/UnsafeBench (gated: accept its terms) |
+| CLIP ViT-L/14 [Radford et al., ICML 2021] | Teacher image and text encoder | https://huggingface.co/openai/clip-vit-large-patch14 |
+| Stable Diffusion safety checker (CompVis) | Baseline B2 | https://huggingface.co/CompVis/stable-diffusion-safety-checker |
+| MobileNetV3-Large, ImageNet weights [Howard et al., ICCV 2019] | Student backbone | Keras Applications |
+| TensorFlow / Keras, PyTorch, Hugging Face Transformers, Diffusers and Datasets, scikit-learn, LiteRT | Training, evaluation, TFLite conversion and inference | see `requirements.txt` |
 
 ## Ethics guard
 The notebook never displays UnsafeBench images. Only safe COCO images are shown, and the mined examples are blurred.
