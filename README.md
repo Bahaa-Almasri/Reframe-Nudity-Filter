@@ -5,11 +5,10 @@ Reframe is a nudity filter built not to flag harmless skin. A CLIP ViT-L/14 teac
 ## What's in this folder
 | File | What it is |
 |---|---|
-| `reframe_nudity_filter.ipynb` | The full pipeline (Sections 1–14). Run this in Colab. |
+| `reframe_nudity_filter.ipynb` | The full pipeline (Sections 1–14), saved with the outputs of the final Version C run. **These outputs are the source of the report's numbers.** Run it in Colab to reproduce them; Run all replaces the saved outputs. The students in this run were loaded from the training run below. |
 | `reframe_nudity_filter.py` | The same code as plain Python, for reading and diffs. |
 | `requirements.txt` | Environment and package versions. |
-| `results/executed_runs/versionC_final_run.ipynb` | **Source of the report's numbers.** The final Version C run with all outputs, including the UnsafeBench-only metrics and the two-panel ROC figure. Its students were loaded from the training run below. |
-| `results/executed_runs/versionC_training_run.ipynb` | The Version C run in which both students were trained (training logs and times). It has the same numbers as the final run, without the UnsafeBench-only columns. |
+| `results/executed_runs/versionC_training_run.ipynb` | The Version C run in which both students were trained (training logs and times). It has the same numbers as the main notebook, without the UnsafeBench-only columns. |
 | `results/executed_runs/versionB_run.ipynb` | The first run: Version B (text positives only, Gaussian noise, T2 teacher). It is the source of the Version B student and of the hard-negative-aware vs plain distillation ablation with a text teacher. It ran an earlier version of the notebook. |
 | `results/drive_outputs/` | Result tables, figures and models, copied from `MyDrive/reframe_nudity/outputs/` (see Outputs below). |
 
