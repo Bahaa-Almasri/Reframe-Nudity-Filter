@@ -1222,7 +1222,7 @@ else:
     ladder_df.to_csv(f"{OUT}/compression_ladder_{RUN_TAG}.csv", index=False)
 
 # %% [markdown]
-# ## 13. Why does the student flag safe skin? Grad-CAM (beyond the lectures; builds on Lecture 4)
+# ## 13. Why does the student flag safe skin? Grad-CAM (Lecture 10: explainability)
 # Heatmaps on Skin-Safe photos the student scored highest (COCO only). Red = regions that pushed the
 # score up. Compare the HN-aware student with the plain one.
 
