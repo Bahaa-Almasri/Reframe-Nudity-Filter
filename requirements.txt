@@ -1,0 +1,18 @@
+# Environment: Google Colab GPU runtime (T4 or L4), November 2026, Python 3.13.
+# Colab ships every package below except diffusers and ai-edge-litert, which the notebook installs itself.
+# The final run printed only the TensorFlow and Keras versions, so those two are pinned. The others are
+# the Colab defaults at the time of the run.
+tensorflow==2.21.0
+keras==3.13.2
+torch
+torchvision
+transformers
+diffusers
+datasets
+huggingface_hub
+ai-edge-litert
+scikit-learn
+pandas
+numpy
+matplotlib
+Pillow
