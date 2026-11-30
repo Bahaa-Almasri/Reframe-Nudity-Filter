@@ -57,7 +57,9 @@ Slow results (embeddings, splits, models, tables, figures) are saved to `MyDrive
 - **"XNNPACK … failed" in Section 12 (fp16 or int8)**: handled automatically. The model runs on TFLite's built-in CPU kernels, shown in the "CPU kernels" column of the compression table.
 
 ## Credits: data, pretrained models and libraries
-The notebook downloads all of these from their original sources; none is redistributed in this repository. Each one's own license or terms apply.
+The notebook downloads all of these from their original sources. The saved notebooks contain no dataset photos: the photo figures (mined examples and Grad-CAM) were removed from their outputs because of the photos' licenses and the recognizable people in them. Rerunning the notebook makes them again. Each source's own license or terms apply.
+
+COCO's annotations are CC BY 4.0. COCO does not own the photos: each keeps its own Flickr license. Of the 38,575 photos selected here, 69% are licensed for non-commercial use only and 32% do not allow derivatives (some are both).
 
 | What | Used for | Source |
 |---|---|---|
@@ -69,5 +71,5 @@ The notebook downloads all of these from their original sources; none is redistr
 | TensorFlow / Keras, PyTorch, Hugging Face Transformers, Diffusers and Datasets, scikit-learn, LiteRT | Training, evaluation, TFLite conversion and inference | see `requirements.txt` |
 
 ## Ethics guard
-The notebook never displays UnsafeBench images. Only safe COCO images are shown, and the mined examples are blurred.
+The notebook never displays UnsafeBench images. The saved notebooks show no photos. A new run shows COCO photos only: the mined examples lightly blurred, the Grad-CAM photos not blurred. Faces can stay recognizable, and a few of these photos are captioned as nude, so check licenses and people's privacy before sharing them.
 Nothing explicit is saved to Google Drive: only numeric embeddings, models and tables.

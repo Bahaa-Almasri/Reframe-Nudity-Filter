@@ -6,8 +6,8 @@
 #
 # **Pipeline**
 # 1. **CLIP teacher (big, accurate):** frozen CLIP ViT-L/14 image encoder + small Keras classifier.
-#    Positive examples are *text descriptions* of nudity (no nude photos needed); negatives are real,
-#    legally licensed COCO photos, including skin-heavy "hard negatives" mined automatically.
+#    Positive examples are *text descriptions* of nudity (no nude photos needed); negatives are real
+#    COCO photos (from Flickr, mixed licenses, many non-commercial or no-derivatives), including skin-heavy "hard negatives" mined automatically.
 #    If UnsafeBench's terms allow training, real research images are added (Version C).
 # 2. **Student (small, on-device):** MobileNetV3 learns to copy the teacher (knowledge distillation),
 #    with extra weight on hard negatives so compression doesn't bring false positives back.
@@ -42,7 +42,7 @@ DATA = "/content/data"
 USE_DRIVE = True                           # cache + results on Google Drive (survives disconnects)
 DRIVE_DIR = "/content/drive/MyDrive/reframe_nudity"
 
-# --- COCO (legal safe photos) ---
+# --- COCO (everyday photos, used as negatives) ---
 N_GENERAL_COCO = 30000                     # random everyday photos
 GROUP_CAP = 1500                           # max images per Skin-Safe group
 SPLIT = (0.70, 0.15, 0.15)                 # train / val / test (by image)
